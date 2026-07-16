@@ -1,0 +1,68 @@
+{% extends '_base.html' %}
+{% load static %}
+
+{% block style %}
+    <link rel="stylesheet" href="{% static 'order/css/order-style.css' %}">
+{% endblock %}
+
+{% block body %}
+    <section class="order-page">
+        <div class="order-container">
+
+            <div class="order-header">
+                <h1>جزئیات پرداخت</h1>
+                <p>سفارش شما با موفقیت ثبت شد. لطفاً پس از بررسی مبلغ و اعمال کد تخفیف، پرداخت را انجام دهید.</p>
+            </div>
+
+            <div class="order-grid">
+                <!-- بخش سمت راست: فاکتور و کد تخفیف -->
+                <div class="order-main">
+                    <div class="order-card">
+                        <h2 class="card-title">کد تخفیف</h2>
+                        <p class="card-desc">اگر کد تخفیف دارید، برای کسر از مبلغ نهایی وارد کنید:</p>
+
+                        <form method="post" action="{% url 'order:coupon' order.id %}" class="coupon-form">
+                            {% csrf_token %}
+                            <div class="coupon-input-group">
+                                {{ form }}
+                                <button type="submit" class="coupon-btn">اعمال کد</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- بخش سمت چپ: خلاصه وضعیت و پرداخت -->
+                <div class="order-sidebar">
+                    <div class="summary-card">
+                        <h2 class="summary-title">خلاصه فاکتور</h2>
+
+                        <div class="summary-item">
+                            <span>شماره سفارش:</span>
+                            <strong>#{{ order.id }}</strong>
+                        </div>
+
+                        {% if order %}
+                            <div class="summary-item total-row">
+                                <span>مبلغ قابل پرداخت:</span>
+                                <span class="total-price">{{ order.get_price }} تومان</span>
+                            </div>
+                        {% endif %}
+
+                        <div class="payment-actions">
+                            <a href="{% url 'order:paid' order.id %}" class="pay-btn">
+                                اتصال به درگاه پرداخت
+                            </a>
+                            <p class="secure-note">پرداخت شما از طریق درگاه‌های امن بانکی انجام می‌شود.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+{% endblock %}
+
+{% block js %}
+    <script src="{% static 'order/js/js.js' %}"></script>
+{% endblock %}
+

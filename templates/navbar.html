@@ -1,0 +1,149 @@
+{% load static %}
+<style>
+    Html {
+        scroll-behavior: smooth;
+    }
+
+    /* FONTS */
+    @font-face {
+        font-family: Shabnam;
+        src: url("../font/Shabnam-Bold.eot");
+        src: url("../font/Shabnam-Bold.eot?#iefix") format("FontName-opentype"),
+        url("../font/Shabnam-Bold.woff") format("woff"),
+        url("../font/Shabnam-Bold.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+    }
+
+    :root {
+        --navy: #002d63;
+        /* رنگ ملوانی */
+        --sky: #2b88d8;
+        --accent: #ffd166;
+        --muted: #6b7280;
+        --glass: rgba(255, 255, 255, 0.06);
+        --card: #ffffff11;
+        --radius: 14px;
+        --maxw: 1100px;
+        font-family: "Vazirmatn", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* پایه */
+    * {
+        box-sizing: border-box
+    }
+
+    html,
+    body {
+        height: 100%
+    }
+
+    body {
+        margin: 0;
+        background: linear-gradient(180deg, #f7fbff 0%, #eaf4ff 60%);
+    {#color: #fff;#} -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        line-height: 1.5;
+    }
+
+    .container {
+        max-width: var(--maxw);
+        margin: 0 auto;
+        padding: 18px 0
+    }
+
+    /* هدر */
+    header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px clamp(12px, 3vw, 28px);
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px
+    }
+
+    .top {
+        margin-right: 7px;
+    }
+
+    .logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--navy), var(--sky));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 20px;
+        box-shadow: 0 6px 18px rgba(43, 136, 216, 0.14)
+    }
+
+    .academy-logo {
+        width: 70px;
+        height: auto;
+        border-radius: 50%;
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+        transition: transform 0.35s ease, filter 0.35s ease;
+        background-image: linear-gradient(180deg, #f7fbff 0%, #eaf4ff 60%);
+    }
+
+    .brand h1 {
+        margin: 0;
+        font-size: 18px;
+        color: var(--navy);
+        font-weight: 800
+    }
+
+    nav {
+        display: flex;
+        gap: 18px;
+        align-items: center
+    }
+
+    nav a {
+        color: var(--navy);
+        text-decoration: none;
+        font-weight: 600
+    }
+
+    .cta {
+        background: linear-gradient(90deg, var(--navy), var(--sky));
+        padding: 10px 14px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 700
+    }
+</style>
+
+<header>
+    <div class="brand">
+        <div class="logo"><img src="{% static 'img/photo_٢٠٢٥-١٠-٢٠_٠٩-٢١-٣٦.jpg' %}" alt="logo" class="academy-logo">
+        </div>
+        <div class="top">
+            <h1> آکادمی ملوان لنگرود</h1>
+            <div style="font-size:12px;color:var(--muted)">آموزش فوتبال کودکان و نوجوانان</div>
+        </div>
+    </div>
+    <nav>
+        <a href="{% url 'home:home' %}" class="aboutt">خانه</a>
+        <a href="{% url 'blog:post_show' %}" class="aboutt">اخبار</a>
+        <a href="{% url 'home:courses_list' %}" class="programss">دوره‌ها</a>
+        <a href="{% url 'home:store' %}" class="programss">فروشگاه</a>
+        <a href="{% url 'coaches:list' %}" class="coachess">مربیان</a>
+        <a href="{% url 'home:gallery' %}" class="galleryy">گالری</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'cart:cart_detail' %}" class="galleryy">سبد خرید</a>
+            <a href="{% url 'accounts:profile' %}" class="galleryy">پروفایل</a>
+            <a href="{% url 'accounts:logout' %}" class="galleryy">خروج</a>
+        {% else %}
+            <a href="{% url 'accounts:login' %}" class="galleryy">ورود</a>
+            <a class="cta" href="{% url 'accounts:register' %}">ثبت‌ نام</a>
+        {% endif %}
+    </nav>
+</header>
+

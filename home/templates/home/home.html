@@ -1,0 +1,321 @@
+{% extends '_base.html' %}
+{% load static %}
+{% block style %}
+    <link rel="stylesheet" href="{% static 'home/css/style.css' %}">
+{% endblock %}
+{% block body %}
+    <div class="container">
+        <main>
+            <!-- بخش اطلاعات و بازیکن نمونه -->
+            <section class="hero">
+                <div class="hero-card">
+                    <div class="kicker">آینده‌سازان ملوان</div>
+
+                    <h2 class="headline">محل رشد استعدادهای کوچک — آموزش امن و حرفه‌ای</h2>
+                    <p class="lead">برنامه‌های دوره‌ای برای رده‌های سنی 6 تا 16 سال با تاکید بر مهارت فردی، کار تیمی و
+                        اخلاق ورزشی. مربیان ملی‌پوش و فضای تمرینی استاندارد بندر انزلی.</p>
+                    <div class="actions">
+                        <a class="btn btn-primary" id="sabt" href="{% url 'home:courses_list' %}">ثبت‌ نام آنلاین</a>
+                        <a class="btn btn-outline" id="dore" href="#programs">مشاهده دوره‌ها</a>
+                    </div>
+                    <div class="stats" aria-hidden="true">
+                        <div class="stat"><strong>12+</strong> <span>سال سابقه</span></div>
+                        <div class="stat"><strong>150+</strong> <span>بازیکن فعال</span></div>
+                        <div class="stat"><strong>8</strong> <span>مربی متخصص</span></div>
+                    </div>
+                </div>
+                <aside class="player-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <div>
+                            <div style="font-size:12px;opacity:0.85">بازیکن نمونه</div>
+                            <div style="font-weight:800;font-size:20px">آرسام حسینی</div>
+                        </div>
+                        <div style="text-align:left">
+                            <div style="font-size:12px">رده سنی</div>
+                            <div style="font-weight:700">U15</div>
+                        </div>
+                    </div>
+                    <div class="player-photo" style="margin-top:6px;"><img src="{% static 'home/img/photo_٢٠٢٥-١٠-٢٠_١١-٠٢-١٢.jpg' %}"
+                                                                           alt="بازیکن نمونه"
+                                                                           style="width:100%;height:100%;object-fit:cover;border-radius:8px;">
+                    </div>
+                    <div style="display:flex;gap:8px;justify-content:space-between;align-items:center">
+                        <div style="font-size:12px;color:#fff9">توانمندی‌ها</div>
+                        <div style="font-weight:700">فنی · اخلاقی · تکنیکی</div>
+                    </div>
+                </aside>
+            </section>
+            <br><br>
+            <br><br>
+            <!-- فروشگاه -->
+            <section id="shop" style="margin-top:28px">
+                <br>
+
+                <div class="section-head">
+                    <h3 class="section-heading">فروشگاه آکادمی</h3>
+                    <a href="{% url 'home:store' %}" class="section-link">مشاهده همه</a>
+                </div>
+
+                <div class="shop-grid" style="margin-top:12px">
+                    {% for product in products %}
+                        <article class="product-card">
+
+                            <div class="product-media">
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                            </div>
+
+                            <div class="product-body">
+                                <div class="product-title">
+                                    {{ product.name }}
+                                </div>
+
+                                <div class="product-price">
+                                    {{ product.total_price }} تومان
+                                </div>
+
+                                <div class="product-actions">
+                                    <a href="{% url 'home:detail' product.id %}" class="btn add-to-cart">
+                                        مشاهده محصول
+                                    </a>
+                                </div>
+                            </div>
+
+                        </article>
+                    {% endfor %}
+                </div>
+            </section>
+            <!-- دوره ها -->
+            <section id="programs">
+
+                <div class="section-head">
+                    <h3 class="section-heading">دوره‌ها و بسته‌های آموزشی</h3>
+                    <a href="{% url 'home:courses_list' %}" class="section-link">مشاهده همه</a>
+                </div>
+
+                <div class="courses-grid">
+
+                    {% for course in courses %}
+                        <div class="course-card">
+
+                            <div class="course-type">
+                                {{ course.get_course_type_display }}
+                            </div>
+
+                            <h4 class="course-title">
+                                {{ course.title }}
+                            </h4>
+
+                            <p class="course-desc">
+                                {{ course.description|truncatewords:18 }}
+                            </p>
+
+                            <div class="course-info">
+                                <div class="course-age">
+                                    <span>رده سنی</span>
+                                    <b>{{ course.min_age }} تا {{ course.max_age }}</b>
+                                </div>
+
+                                <div class="course-coach">
+                                    <span>مربی</span>
+                                    <b>{{ course.coach }}</b>
+                                </div>
+                            </div>
+
+                            <a href="{% url 'home:courses_detail' course.id %}" class="course-btn">
+                                مشاهده جزئیات
+                            </a>
+
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+            <!-- مربیان -->
+            <section id="coaches">
+
+                <div class="section-head">
+                    <h3 class="section-heading">مربیان</h3>
+                    <a href="{% url 'coaches:list' %}" class="section-link">مشاهده همه</a>
+                </div>
+
+                <div class="coaches-grid">
+
+                    {% for coach in coaches %}
+                        <!-- لینک کلیک کارت به صفحه جزئیات مربی -->
+                        <a href="{% url 'coaches:detail' coach.slug %}" class="coach-card-link">
+                            <article class="coach-card">
+
+                                <div class="coach-photo">
+                                    {% if coach.image %}
+                                        <img src="{{ coach.image.url }}" alt="{{ coach.user.full_name }}">
+                                    {% else %}
+                                        <!-- تصویر پیش‌فرض در صورت نبود عکس -->
+                                        <img src="/static/images/default-avatar.png" alt="{{ coach.user.full_name }}">
+                                    {% endif %}
+                                </div>
+
+                                <div class="coach-info">
+                                    <h4 class="coach-name">
+                                        {{ coach.user.full_name }}
+                                    </h4>
+
+                                    <span class="coach-role">
+                            {{ coach.role }}
+                        </span>
+                                </div>
+
+                            </article>
+                        </a>
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+            <br><br>
+            <!-- قوانین -->
+            <section id="rules">
+                <h3 style="color:var(--navy);margin-top:28px">قوانین باشگاه</h3>
+                <div class="rules-card" style="margin-top:12px">
+                    <p style="color:var(--muted);margin-bottom:10px">در اینجا خلاصه‌ای از قوانین و رویه‌های آکادمی
+                        را
+                        ملاحظه کنید. برای مشاهده جزئیات کامل می‌توانید روی هر بند کلیک کنید.</p>
+
+                    <ul class="rules-list">
+                        <li>
+                            <button class="rule-toggle" aria-expanded="false">1. حضور و غیاب</button>
+                            <div class="rule-body" hidden>
+                                دانش‌آموزان موظف به رعایت زمان‌بندی تمرینات هستند. تاخیرهای مداوم ممکن است به اخطار
+                                یا
+                                حتی اخراج منجر
+                                شود.
+                            </div>
+                        </li>
+                        <li>
+                            <button class="rule-toggle" aria-expanded="false">2. تجهیزات و پوشش</button>
+                            <div class="rule-body" hidden>
+                                استفاده از کفش و لباس ورزشی مناسب الزامی است. لوازم شخصی مانند موبایل در زمان تمرین
+                                باید
+                                در حالت سایلنت یا خاموش قرار گیرد.
+                            </div>
+                        </li>
+                        <li>
+                            <button class="rule-toggle" aria-expanded="false">3. رفتار و اخلاق ورزشی</button>
+                            <div class="rule-body" hidden>
+                                احترام به مربیان، هم‌تیمی‌ها و قوانین باشگاه شرط حضور است؛ رفتارسازی در صورت تکرار
+                                تخلفات انجام خواهد شد.
+                            </div>
+                        </li>
+                        <li>
+                            <button class="rule-toggle" aria-expanded="false">4. قوانین مسابقات و اردوی
+                                بیرون‌شهری
+                            </button>
+                            <div class="rule-body" hidden>
+                                شرکت در مسابقات نیاز به مجوز خانوادگی دارد. قوانین مربوط به اردوها از قبل
+                                اطلاع‌رسانی
+                                می‌شود.
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div style="margin-top:12px;color:var(--muted) ;font-size:13px">
+                        برای نسخه چاپی یا توضیحات بیشتر با شماره‌ی باشگاه تماس بگیرید یا از طریق فرم ثبت‌نام درخواست
+                        دهید.
+                    </div>
+                </div>
+            </section>
+            <br>
+            <!-- گالری تصاویر -->
+            <section id="gallery">
+
+                <div class="section-head">
+                    <h3 class="section-heading">گالری</h3>
+                    <a href="{% url 'home:gallery' %}" class="section-link">مشاهده همه</a>
+                </div>
+
+                <div class="gallery" style="margin-top:12px">
+                    {% for item in gallery %}
+                        <a href="">
+                            <img src="{{ item.image.url }}"
+                                 class="projects-img"
+                                 alt="{{ item.title }}">
+                        </a>
+                    {% endfor %}
+                </div>
+
+            </section>
+
+            <br><br>
+            <!-- اخبار -->
+            <section id="news">
+
+                <div class="section-head">
+                    <h3 class="section-heading">اخبار و رویدادها</h3>
+                    <a href="{% url 'blog:post_show' %}" class="section-link">مشاهده همه</a>
+                </div>
+
+                <div class="news-grid">
+
+                    {% for blog in blogs %}
+                        <div class="news-card">
+
+                            <img src="{{ blog.image.url }}" alt="{{ blog.title }}">
+
+                            <div class="news-content">
+                                <h4>{{ blog.title }}</h4>
+
+                                <p>
+                                    {{ blog.description|truncatewords:20 }}
+                                </p>
+
+                                <span class="news-date">
+                        {{ blog.create|date:"Y/m/d" }}
+                    </span>
+
+                                <a href="{% url 'blog:post_detail' blog.id %}">
+                                    ادامه مطلب
+                                </a>
+                            </div>
+
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+            <br><br><br>
+        </main>
+        <!-- فوتر -->
+        <footer class="footer">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <img src="{% static 'home/img/photo_٢٠٢٥-١٠-٢٠_٠٩-٢١-٣٦.jpg' %}" alt="لوگو" class="footer-logo">
+                    <div>
+                        <strong>آکادمی ملوان لنگرود</strong>
+                        <p>پرورش آینده‌سازان فوتبال گیلان</p>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <a><i class="fa-brands fa-instagram"></i> </a>
+                    <a> <i class="fa-brands fa-telegram"></i></a>
+                    <a><i class="fa-brands fa-whatsapp"></i></a>
+                    <a><i class="fa-solid fa-location-crosshairs"></i></a>
+                    <a><i class="fa-brands fa-facebook"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>آدرس: شهرستان لنگرود — ورزشگاه شهدای منا</p>
+                <p>تلفن تماس: 12345678-013</p>
+                <div class="copy">© ۱۴۰۴ آکادمی ملوان. تمامی حقوق محفوظ است.</div>
+            </div>
+        </footer>
+    </div>
+    <script src="{% static 'home/js/js.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,199 @@
+:root {
+    --navy: #002d63;
+    --sky: #2b88d8;
+    --accent: #ffd166;
+    --muted: #6b7280;
+    --glass: rgba(255, 255, 255, 0.06);
+    --card: #ffffff11;
+    --radius: 14px;
+    --maxw: 1100px;
+    font-family: "Vazirmatn", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+body {
+    margin: 0;
+    background: linear-gradient(135deg, var(--card), var(--navy));
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: inherit;
+}
+
+.login-container {
+    width: 350px;
+    padding: 35px;
+    backdrop-filter: blur(14px);
+    background: var(--sky);
+    border-radius: var(--radius);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    text-align: center;
+    -webkit-border-radius: var(--radius);
+    -moz-border-radius: var(--radius);
+    -ms-border-radius: var(--radius);
+    -o-border-radius: var(--radius);
+}
+
+.login-container h2 {
+    margin: 0 0 25px;
+    color: var(--accent);
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.input-group {
+    text-align: right;
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    color: var(--accent);
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.password-box label {
+    display: block;
+    text-align: right;
+    margin-bottom: 18px;
+    color: var(--accent);
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: var(--radius);
+    border: none;
+    outline: none;
+    background: #fafafa;
+    color: var(--text);
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+input:focus {
+    background: #fafafa;
+    transform: scale(1.02);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    margin-top: 5px;
+    font-size: 16px;
+    background: var(--accent);
+    color: #333;
+    transition: 0.3s ease;
+    font-weight: 600;
+}
+
+button:hover {
+    background: #ffdd80;
+}
+
+.msg {
+    margin-top: 15px;
+    color: #ff9b9b;
+    min-height: 20px;
+    font-size: 14px;
+}
+
+.register {
+    margin-top: 20px;
+    color: white;
+    font-size: 14px;
+}
+
+.register a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.password-box {
+    position: relative;
+    width: 90%;
+}
+
+.password-box input {
+    width: 100%;
+    padding: 12px 45px 12px 12px;
+    border: 1px solid #000;
+    border-radius: 14px;
+    font-size: 15px;
+}
+
+.toggle-eye {
+    position: absolute;
+    right: 330px;
+    top: 70%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 20px;
+    user-select: none;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url('../../pictures/photo_٢٠٢٥-١٠-٢٠_٠٩-٢١-٣٦.jpg') center/560px;
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+@media (max-width: 480px) {
+    .container {
+        margin: 20px;
+        padding: 20px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+}
+
+.btn {
+    background-color: #fafafa;
+    color: #000;
+}
+
+button:hover {
+    background: var(--accent);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.register a:hover {
+    transform: translateY(-2px);
+}
+
+.btn-back-top {
+    position: fixed; /* چسباندن به صفحه */
+    top: 20px; /* فاصله از بالا */
+    right: 20px; /* فاصله از راست (اگر سایت راست‌چین است) */
+    z-index: 9999; /* بالاتر از همه عناصر */
+
+    background: var(--navy); /* همان رنگ ناوی سایت */
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s ease; /* استفاده از متغیر ترنزیشن که در base.css تعریف کردیم */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.btn-back-top:hover {
+    background: #f59e0b; /* رنگ طلایی هنگام هاور */
+    color: var(--navy);
+    transform: translateY(-2px);
+}

@@ -1,0 +1,39 @@
+{% extends '_base.html' %}
+{% load static %}
+{% block style %}
+    <link rel="stylesheet" href="{% static 'accounts/css/login-style.css' %}">
+{% endblock %}
+{% block body %}
+    <a href="{% url 'home:home' %}" class="btn-back-top">← بازگشت</a>
+
+    <form method="POST" class="login-container">
+        {% csrf_token %}
+        <h2>ورود به حساب</h2>
+
+        <div class="input-group">
+            <label>شماره تماس یا نام کامل</label>
+            <input name="user" type="text" placeholder="مثال: 0912XXXXXXX یا سام قانع">
+        </div>
+
+        <div class="password-box">
+            <label>رمز عبور</label>
+            <input name="password" type="password" placeholder="'A-Z' , 'a-z' , '@ ! % & #' , '1-9' ">
+            <span id="togglePass" class="toggle-eye">🙉</span>
+        </div>
+
+        <br>
+        <button class="btn" type="submit">ورود</button>
+
+        <div class="msg" id="msg"></div>
+
+        <div class="register">
+            ثبت‌نام نکرده‌اید؟
+            <a href="{% url 'accounts:register' %}">اینجا ثبت نام کنید</a>
+        </div>
+    </form>
+
+    {% block js %}
+        <script src="{% static 'accounts/js/login-js.js' %}"></script>
+    {% endblock %}
+{% endblock %}
+

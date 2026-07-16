@@ -1,0 +1,287 @@
+:root {
+    --sky: #0ea5e9;
+    --accent: #f59e0b;
+    --dark: #0f172a;
+    --text: #334155;
+    --muted: #64748b;
+    --white: #ffffff;
+    --border: #e2e8f0;
+}
+
+/* صفحه */
+
+body {
+    background: #f8fafc;
+}
+
+.product-page {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+
+/* عنوان */
+
+.product-page h1 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: var(--dark);
+}
+
+
+/* تصویر */
+
+.product-page img {
+    border-radius: 12px;
+}
+
+
+/* قیمت */
+
+.product-page h2 {
+    color: var(--sky);
+    margin-top: 10px;
+}
+
+.product-page h3 {
+    color: #94a3b8;
+    font-size: 1rem;
+}
+
+
+/* توضیحات */
+
+.product-page p {
+    color: var(--text);
+    line-height: 1.7;
+}
+
+
+/* لایک و دیسلایک */
+
+.product-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 10px 0 20px 0;
+}
+
+.product-actions a {
+    color: var(--dark);
+    transition: .2s;
+}
+
+.product-actions a:hover {
+    color: var(--sky);
+}
+
+
+/* انتخاب واریانت */
+
+.variant-box {
+    margin: 20px 0;
+}
+
+.variant-box input[type="radio"] {
+    margin-left: 6px;
+}
+
+.variant-box a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 500;
+}
+
+
+/* انتخاب شده */
+
+.card.bg-danger {
+    background: #fff7ed !important;
+    border: 1px solid #fed7aa;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+
+/* فرم افزودن به سبد */
+
+.cart-box {
+    background: white;
+    padding: 18px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    margin-top: 20px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+}
+
+.cart-box input[type="number"] {
+    width: 80px;
+    padding: 6px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.cart-box button {
+    background: var(--sky);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.cart-box button:hover {
+    background: var(--accent);
+}
+
+
+/* محصولات مشابه */
+
+.similar-products {
+    display: flex;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.similar-products img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    transition: .2s;
+}
+
+.similar-products img:hover {
+    transform: scale(1.05);
+}
+
+
+/* comment section */
+
+.comment-section {
+    margin-top: 40px;
+}
+
+.comment-title,
+.comment-list-title {
+    margin-bottom: 15px;
+    color: var(--dark);
+}
+
+
+/* form */
+
+.comment-form {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 30px;
+}
+
+.comment-form p {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+}
+
+.comment-form input,
+.comment-form textarea,
+.comment-form select {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-top: 5px;
+}
+
+.comment-form textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.comment-btn {
+    margin-top: 10px;
+    background: var(--sky);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.comment-btn:hover {
+    background: var(--accent);
+}
+
+
+/* comment list */
+
+.comment-section {
+    margin-top: 40px;
+}
+
+.comment-list {
+    margin-top: 30px;
+}
+
+.comment-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 20px;
+    transition: .3s;
+}
+
+.comment-card:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.comment-user {
+    font-size: 17px;
+    font-weight: bold;
+    color: #222;
+}
+
+.comment-date {
+    color: #888;
+    font-size: 14px;
+}
+
+.comment-stars {
+    color: #f7b500;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.comment-body {
+    color: #444;
+    line-height: 2;
+}
+
+.no-comment {
+    text-align: center;
+    color: #777;
+    padding: 20px;
+}
+
+
+/* ریسپانسیو */
+
+@media (max-width: 768px) {
+
+    .product-page {
+        padding: 20px 15px;
+    }
+
+}

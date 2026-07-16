@@ -1,0 +1,70 @@
+{% extends '_base.html' %}
+{% load static %}
+
+{% block style %}
+    <link rel="stylesheet" href="{% static 'home/css/course-detail-style.css' %}">
+{% endblock %}
+
+{% block body %}
+    <section class="course-detail-page">
+        <div class="course-detail-container">
+            <a href="{% url 'home:courses_list' %}" class="back-link">بازگشت به لیست دوره‌ها</a>
+
+            <div class="course-detail-card">
+                <div class="course-detail-header">
+                    <span class="course-type-badge">
+                        {% if course.course_type == 'GENERAL' %}
+                            دوره عمومی
+                        {% else %}
+                            دوره دروازه‌بانی
+                        {% endif %}
+                    </span>
+
+                    <h1 class="course-detail-title">{{ course.title }}</h1>
+                </div>
+
+                <div class="course-detail-info">
+                    <p>
+                        <span class="label">مربی:</span>
+                        {{ course.coach }}
+                    </p>
+
+                    <p>
+                        <span class="label">وضعیت:</span>
+                        {% if course.registration_open %}
+                            <span class="status inactive">این دوره در حال ثبت نام است</span>
+                        {% else %}
+                            <span class="status active">دوره در حال اجرا است</span>
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="course-detail-description">
+                    <h3>توضیحات دوره</h3>
+                    <p>{{ course.description|linebreaks }}</p>
+                </div>
+
+                <div class="course-detail-actions">
+                    <!-- در فایل course_detail.html -->
+                    <div class="course-detail-actions">
+                        {% if course.registration_open %}
+                            <a href="{% url 'home:courses_register' course.id %}" class="register-btn">
+                                ثبت‌نام در این دوره
+                            </a>
+                        {% else %}
+                            <button class="btn btn-secondary register-btn"
+                                    style="background-color: #6c757d; cursor: not-allowed;" disabled>
+                                ثبت‌نام غیرفعال است (دوره در حال برگزاری یا تکمیل ظرفیت)
+                            </button>
+                        {% endif %}
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+{#                    <a href="{% url 'home:courses_register' course.id %}" class="register-btn">#}
+{#                        ثبت‌نام در دوره#}
+{#

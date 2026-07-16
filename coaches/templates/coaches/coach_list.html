@@ -1,0 +1,36 @@
+{% extends '_base.html' %}
+{% load static %}
+
+{% block style %}
+<link rel="stylesheet" href="{% static 'coaches/css/coach-list-style.css' %}">
+{% endblock %}
+
+{% block body %}
+<section class="coach-page">
+    <div class="coach-container">
+
+        <div class="coach-header">
+            <h1>کادر فنی باشگاه</h1>
+            <p>با مربیان حرفه‌ای آکادمی فوتبال ما آشنا شوید</p>
+        </div>
+
+        <div class="coach-grid">
+            {% for coach in coaches %}
+                <a href="{% url 'coaches:detail' coach.slug %}" class="coach-card">
+
+                    <div class="coach-image">
+                        <img src="{{ coach.image.url }}" alt="{{ coach.user.full_name }}">
+                    </div>
+
+                    <div class="coach-info">
+                        <h3 class="coach-name">{{ coach.user.full_name }}</h3>
+                        <span class="coach-role">{{ coach.get_role_display }}</span>
+                    </div>
+
+                </a>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+{% endblock %}

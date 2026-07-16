@@ -1,0 +1,31 @@
+{% extends '_base.html' %}
+{% load static %}
+
+{% block style %}
+    <link rel="stylesheet" href="{% static 'home/css/store.css' %}">
+{% endblock %}
+
+{% block body %}
+    <div class="store-container">
+        <h2 style="text-align: center; margin-bottom: 40px;">دسته‌بندی محصولات</h2>
+
+        <div class="category-grid">
+            {% for cat in category %}
+                <a href="{{ cat.get_absolute_url }}" class="category-card">
+                    <div class="category-image-wrapper">
+                        {% if cat.image %}
+                            <img src="{{ cat.image.url }}" alt="{{ cat.name }}">
+                        {% else %}
+                            <div class="no-image">تصویری موجود نیست</div>
+                        {% endif %}
+                    </div>
+                    <div class="category-info">
+                        <h3>{{ cat.name }}</h3>
+                    </div>
+                </a>
+            {% empty %}
+                <p style="text-align: center; grid-column: 1 / -1;">هیچ دسته‌بندی‌ای یافت نشد.</p>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

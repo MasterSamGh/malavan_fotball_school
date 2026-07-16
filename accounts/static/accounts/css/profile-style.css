@@ -1,0 +1,186 @@
+:root {
+    --navy: #002d63;
+    --sky: #2b88d8;
+    --accent: #ffd166;
+    --muted: #6b7280;
+    --glass: rgba(255, 255, 255, 0.06);
+    --card: #ffffff11;
+    --radius: 14px;
+}
+
+body {
+    margin: 0;
+    background: linear-gradient(135deg, var(--card), var(--navy));
+    color: #fff;
+    font-family: "Vazirmatn", sans-serif;
+}
+
+.profile-header {
+    width: 100%;
+    padding: 25px 0;
+    text-align: center;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.profile-wrapper {
+    max-width: 650px;
+    margin: 50px auto;
+    padding: 25px;
+}
+
+.profile-card {
+    background: var(--sky);
+    backdrop-filter: blur(12px);
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+    animation: slide 0.7s ease;
+}
+
+@keyframes slide {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.profile-avatar {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto;
+    object-fit: cover;
+    border: 4px solid var(--accent);
+    box-shadow: 0 0 20px #0007;
+}
+
+.profile-name {
+    text-align: center;
+    font-size: 26px;
+    margin-top: 18px;
+    color: var(--accent);
+}
+
+.profile-box {
+    background: #fff;
+    color: #000;
+    padding: 13px 18px;
+    border-radius: var(--radius);
+    margin-top: 12px;
+    line-height: 1.7;
+    font-size: 15px;
+    box-shadow: 0 4px 12px #0002;
+}
+
+.profile-label {
+    color: var(--navy);
+    font-weight: bold;
+}
+
+.profile-edit-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 85%; /* عرض دکمه را کمتر کردیم تا از طرفین فاصله بگیرد */
+    margin: 30px auto 0; /* با auto از چپ و راست، دکمه دقیقا وسط کارت قرار می‌گیرد */
+    padding: 14px 18px;
+    background: linear-gradient(135deg, var(--accent), #ffb703);
+    color: #111;
+    border-radius: var(--radius);
+    text-decoration: none;
+    border: none;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 25px rgba(255, 209, 102, 0.25);
+    box-sizing: border-box; /* جلوگیری از بیرون زدن پدینگ از عرض مشخص شده */
+}
+
+.profile-edit-btn:hover {
+    color: #fff;
+    background: linear-gradient(135deg, #ffb703, #f77f00);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(247, 127, 0, 0.3);
+}
+
+.profile-edit-btn:active {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(247, 127, 0, 0.2);
+}
+
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url('../../pictures/photo_٢٠٢٥-١٠-٢٠_٠٩-٢١-٣٦.jpg') center/560px;
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+.btn-back-top {
+    position: fixed; /* چسباندن به صفحه */
+    top: 20px; /* فاصله از بالا */
+    right: 20px; /* فاصله از راست (اگر سایت راست‌چین است) */
+    z-index: 9999; /* بالاتر از همه عناصر */
+
+    background: var(--navy); /* همان رنگ ناوی سایت */
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s ease; /* استفاده از متغیر ترنزیشن که در base.css تعریف کردیم */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.btn-back-top:hover {
+    background: #f59e0b; /* رنگ طلایی هنگام هاور */
+    color: var(--navy);
+    transform: translateY(-2px);
+}
+
+.profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.profile-password-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 85%;
+    margin: 0 auto;
+    padding: 14px 18px;
+    background: linear-gradient(135deg, #ffffff, #e5e7eb);
+    color: var(--navy);
+    border-radius: var(--radius);
+    text-decoration: none;
+    border: none;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 25px rgba(255, 255, 255, 0.12);
+    box-sizing: border-box;
+}
+
+.profile-password-btn:hover {
+    background: linear-gradient(135deg, #f3f4f6, #dbeafe);
+    color: #111;
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(255, 255, 255, 0.16);
+}

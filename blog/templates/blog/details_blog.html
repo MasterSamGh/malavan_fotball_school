@@ -1,0 +1,28 @@
+{% extends '_base.html' %}
+{% load static %}
+
+{% block style %}
+    <link rel="stylesheet" href="{% static 'blog/css/blog-detail-style.css' %}">
+{% endblock %}
+
+{% block body %}
+    <div class="blog-detail-container">
+        <a href="{% url 'blog:post_show' %}" class="back-link">← بازگشت به لیست بلاگ</a>
+
+        <article class="post-content">
+            <h1 class="post-title">{{ post.title }}</h1>
+
+            <div class="post-meta">
+                <span>تاریخ انتشار: {{ post.datetime_create|date:"Y/m/d" }}</span>
+            </div>
+
+            <div class="post-image-wrapper">
+                <img src="{{ post.image.url }}" alt="{{ post.title }}">
+            </div>
+
+            <div class="post-body">
+                {{ post.description|linebreaks }}
+            </div>
+        </article>
+    </div>
+{% endblock %}

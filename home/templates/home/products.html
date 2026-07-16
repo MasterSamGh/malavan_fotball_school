@@ -1,0 +1,57 @@
+{% extends '_base.html' %}
+{% load static %}
+
+{% block style %}
+    <link rel="stylesheet" href="{% static 'home/css/products-style.css' %}">
+{% endblock %}
+
+{% block body %}
+
+    <section class="products-page">
+
+        <div class="products-container">
+
+            <!-- دسته بندی ها -->
+            <div class="categories">
+
+                {% for data in category %}
+
+                    <div class="btn-group">
+
+                        <a href="{{ data.get_absolute_url }}">
+                            {{ data.name }}
+                        </a>
+
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- محصولات -->
+            <div class="products-grid">
+
+                {% for product in products %}
+
+                    <a href="{% url 'home:detail' product.id %}" class="product-card">
+
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+
+                        <div class="product-info">
+                            <h2>{{ product.name }}</h2>
+                            <span>مشاهده جزئیات</span>
+                        </div>
+
+                    </a>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+{% endblock %}

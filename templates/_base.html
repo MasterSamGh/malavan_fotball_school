@@ -1,0 +1,25 @@
+{% load static %}
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{% static 'css/message.css' %}">
+    {% block style %}{% endblock %}
+
+
+    <title>صفحه اصلی</title>
+</head>
+<body>
+{% with request.resolver_match.view_name as view_name %}
+    {% if view_name != 'accounts:login' and view_name != 'accounts:register' and view_name != 'accounts:profile' and view_name != 'accounts:update' %}
+        {% include 'navbar.html' %}
+    {% endif %}
+{% endwith %}
+{% include 'message.html' %}
+{% block body %}{% endblock %}
+
+{% block js %}{% endblock %}
+</body>
+</html>

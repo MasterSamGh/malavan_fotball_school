@@ -1,0 +1,113 @@
+:root {
+    --sky: #0ea5e9;
+    --accent: #f59e0b;
+    --dark: #0f172a;
+    --text: #334155;
+    --muted: #64748b;
+    --white: #ffffff;
+    --border: #e2e8f0;
+}
+
+/* صفحه */
+.coach-page {
+    padding: 2.5rem 5%;
+}
+
+.coach-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* هدر صفحه */
+.coach-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.coach-header h1 {
+    font-size: 2rem;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+}
+
+.coach-header p {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* گرید مربیان */
+.coach-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+/* کارت مربی */
+.coach-card {
+    text-decoration: none;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+}
+
+.coach-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* تصویر مربی */
+.coach-image {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f8fafc;
+
+}
+
+.coach-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 8px;
+}
+
+/* اطلاعات مربی */
+.coach-info {
+    padding: 1rem;
+    text-align: center;
+}
+
+.coach-name {
+    font-size: 1.05rem;
+    color: var(--dark);
+    margin-bottom: 0.4rem;
+}
+
+.coach-role {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* ریسپانسیو */
+@media (max-width: 768px) {
+
+    .coach-page {
+        padding: 1.5rem 1rem;
+    }
+
+    .coach-header h1 {
+        font-size: 1.6rem;
+    }
+
+    .coach-image {
+        height: 200px;
+    }
+}

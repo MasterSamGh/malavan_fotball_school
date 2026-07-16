@@ -1,0 +1,58 @@
+{% extends '_base.html' %}
+{% load static %}
+
+{% block style %}
+<link rel="stylesheet" href="{% static 'coaches/css/coach-detail-style.css' %}">
+{% endblock %}
+
+{% block body %}
+<section class="coach-detail-page">
+
+    <div class="coach-detail-container">
+
+        <a href="{% url 'coaches:list' %}" class="back-link">
+            بازگشت به لیست مربیان
+        </a>
+
+        <div class="coach-detail-card">
+
+            <div class="coach-detail-grid">
+
+                <!-- تصویر مربی -->
+                <div class="coach-image-box">
+                    <img src="{{ coach.image.url }}" alt="{{ coach.user.full_name }}">
+                </div>
+
+                <!-- اطلاعات مربی -->
+                <div class="coach-info-box">
+
+                    <h1 class="coach-name">
+                        {{ coach.user.full_name }}
+                    </h1>
+
+                    <span class="coach-role">
+                        {{ coach.get_role_display }}
+                    </span>
+
+                    <div class="coach-stats">
+                        <div class="stat-box">
+                            <span class="stat-number">{{ coach.experience_years }}</span>
+                            <span class="stat-label">سال سابقه</span>
+                        </div>
+                    </div>
+
+                    <div class="coach-bio">
+                        <h3>درباره مربی</h3>
+                        <p>{{ coach.bio|linebreaks }}</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+{% endblock %}

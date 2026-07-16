@@ -1,0 +1,178 @@
+:root {
+    --sky: #0ea5e9;
+    --accent: #f59e0b;
+    --dark: #0f172a;
+    --text: #334155;
+    --muted: #64748b;
+    --white: #ffffff;
+    --border: #e2e8f0;
+    --bg-soft: #f8fafc;
+    --success: #16a34a;
+}
+
+.course-register-page {
+    padding: 2rem 5%;
+}
+
+.course-register-container {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    color: var(--sky);
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+
+.back-link:hover {
+    color: var(--accent);
+}
+
+.course-register-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 2rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.register-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.register-header h1 {
+    font-size: 1.8rem;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+}
+
+.register-header h2 {
+    font-size: 1.2rem;
+    color: var(--accent);
+    margin: 0;
+}
+
+.price-box {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.2rem 1rem;
+    margin-bottom: 2rem;
+}
+
+.price-box p {
+    margin: 0.6rem 0;
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.price-box .label {
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.register-form {
+    margin-top: 1rem;
+}
+
+/* استایل فیلدهای فرم Django */
+.register-form p {
+    margin-bottom: 1.2rem;
+}
+
+.register-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.register-form input,
+.register-form select,
+.register-form textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--white);
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box;
+}
+
+.register-form input:focus,
+.register-form select:focus,
+.register-form textarea:focus {
+    border-color: var(--sky);
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+}
+
+.register-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.helptext {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.errorlist {
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    color: #dc2626;
+    font-size: 0.9rem;
+}
+
+.submit-btn {
+    width: 100%;
+    border: none;
+    background: var(--sky);
+    color: var(--white);
+    padding: 0.95rem 1.2rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+    margin-top: 1rem;
+}
+
+.submit-btn:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .course-register-page {
+        padding: 1.5rem 1rem;
+    }
+
+    .course-register-card {
+        padding: 1.3rem;
+    }
+
+    .register-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .register-header h2 {
+        font-size: 1rem;
+    }
+
+    .price-box p {
+        font-size: 0.95rem;
+    }
+}

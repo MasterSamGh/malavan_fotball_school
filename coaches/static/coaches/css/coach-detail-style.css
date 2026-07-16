@@ -1,0 +1,167 @@
+:root {
+    --sky: #0ea5e9;
+    --accent: #f59e0b;
+    --dark: #0f172a;
+    --text: #334155;
+    --muted: #64748b;
+    --white: #ffffff;
+    --border: #e2e8f0;
+    --bg-soft: #f8fafc;
+}
+
+/* صفحه */
+.coach-detail-page {
+    padding: 2.5rem 5%;
+    background: var(--bg-soft);
+}
+
+.coach-detail-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* لینک بازگشت */
+.back-link {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    text-decoration: none;
+    color: var(--sky);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* کارت اصلی */
+.coach-detail-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+/* گرید */
+.coach-detail-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+/* تصویر */
+.coach-image-box {
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.coach-image-box img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+}
+
+/* اطلاعات مربی */
+.coach-info-box {
+    display: flex;
+    flex-direction: column;
+}
+
+.coach-name {
+    font-size: 1.8rem;
+    color: var(--dark);
+    margin-bottom: 0.4rem;
+}
+
+/* نقش مربی */
+.coach-role {
+    display: inline-block;
+    background: rgba(245,158,11,0.15);
+    color: var(--accent);
+    padding: 0.3rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    width: fit-content;
+    margin-bottom: 1rem;
+}
+
+/* آمار */
+.coach-stats {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.stat-box {
+    background: var(--bg-soft);
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+    text-align: center;
+    min-width: 90px;
+}
+
+.stat-number {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--sky);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+/* بیوگرافی */
+.coach-bio h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.6rem;
+    color: var(--dark);
+}
+
+.coach-bio p {
+    line-height: 1.8;
+    color: var(--text);
+    font-size: 0.95rem;
+}
+
+/* ریسپانسیو */
+@media (max-width: 900px) {
+
+    .coach-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .coach-image-box img {
+        height: 280px;
+    }
+
+    .coach-name {
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .coach-detail-page {
+        padding: 1.5rem 1rem;
+    }
+
+    .coach-detail-card {
+        padding: 1.4rem;
+    }
+
+    .coach-image-box img {
+        height: 240px;
+    }
+
+    .coach-name {
+        font-size: 1.4rem;
+    }
+
+}

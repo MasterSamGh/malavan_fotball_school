@@ -1,0 +1,48 @@
+{% extends '_base.html' %}
+{% load static %}
+
+{% block style %}
+    <link rel="stylesheet" href="{% static 'home/css/course-register-style.css' %}">
+{% endblock %}
+
+{% block body %}
+    <section class="course-register-page">
+        <div class="course-register-container">
+            <a href="{% url 'home:courses_detail' course.id %}" class="back-link">بازگشت به جزئیات دوره</a>
+
+            <div class="course-register-card">
+                <div class="register-header">
+                    <h1>ثبت‌نام در دوره</h1>
+                    <h2>{{ course.title }}</h2>
+                </div>
+
+                <div class="price-box">
+                    <p>
+                        <span class="label">هزینه ثبت‌نام:</span>
+                        <strong>{{ course.price }} تومان</strong>
+                    </p>
+                    <p>
+                        <span class="label">تاریخ شروع:</span>
+                        {{ course.start_course|date:"Y/m/d" }}
+                    </p>
+
+                    <p>
+                        <span class="label">ساعت شروع:</span>
+                        {{ course.start_course|date:"H:i" }}
+                    </p>
+
+                </div>
+
+                <form method="post" class="register-form">
+                    {% csrf_token %}
+                    {{ form.media }}
+                    {{ form.as_p }}
+
+                    <button type="submit" class="submit-btn">
+                        تایید و ادامه پرداخت
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+{% endblock %}

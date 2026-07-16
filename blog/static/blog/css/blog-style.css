@@ -1,0 +1,66 @@
+/* فرض بر این است که این متغیرها در base.css یا استایل‌های اصلی تعریف شده‌اند */
+:root {
+    --sky: #0ea5e9;
+    --accent: #f59e0b;
+    --dark: #1e293b;
+    --white: #ffffff;
+}
+
+.blog-page {
+    padding: 2rem 5%;
+}
+
+.page-title {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--dark);
+}
+
+.blog-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.blog-card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+}
+
+.img-wrapper img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 1.5rem;
+}
+
+.card-content h2 {
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+    color: var(--dark);
+}
+
+.read-more-btn {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.5rem 1rem;
+    background-color: var(--sky);
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background 0.3s;
+}
+
+.read-more-btn:hover {
+    background-color: var(--accent);
+}

@@ -1,0 +1,209 @@
+{% extends '_base.html' %}
+{% load static %}
+
+{% block style %}
+    <link rel="stylesheet" href="{% static 'cart/css/cart-style.css' %}">
+{% endblock %}
+
+{% block body %}
+    <section class="cart-page">
+        <div class="cart-container">
+
+            <div class="cart-header">
+                <h1 class="cart-title">سبد خرید</h1>
+                <p class="cart-subtitle">محصولات انتخاب‌شده را بررسی و سپس سفارش را ثبت کنید.</p>
+            </div>
+
+            <div class="cart-card">
+                <div class="cart-table-wrap">
+                    <table class="cart-table">
+                        <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>عکس</th>
+                            <th>محصول / دوره</th>
+                            <th>سایز</th>
+                            <th>رنگ</th>
+                            <th>قیمت واحد</th>
+                            <th>تعداد</th>
+                            <th>قیمت کل</th>
+                            <th>حذف</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+                        {% for c in cart %}
+                            <tr>
+                                <td class="col-index">{{ forloop.counter }}</td>
+
+                                <td class="col-image">
+                                    {% if c.course %}
+                                        {% if c.course.image %}
+                                            <img class="product-img" src="{{ c.course.image.url }}"
+                                                 alt="{{ c.course.title }}">
+                                        {% else %}
+                                            <img class="product-img" src="{% static 'images/default-course.jpg' %}"
+                                                 alt="{{ c.course.title }}">
+                                        {% endif %}
+                                    {% else %}
+                                        {% if c.product.image %}
+                                            <img class="product-img" src="{{ c.product.image.url }}"
+                                                 alt="{{ c.product.name }}">
+                                        {% else %}
+                                            <img class="product-img" src="{% static 'images/default-product.jpg' %}"
+                                                 alt="{{ c.product.name }}">
+                                        {% endif %}
+                                    {% endif %}
+                                </td>
+
+                                <!-- ۲. نام و جزییات -->
+                                <td class="col-name">
+                                    {% if c.course %}
+                                        <div class="product-name" style="color: #007bff; font-weight: bold;">
+                                            {{ c.course.title }} (دوره آموزشی)
+                                        </div>
+                                        <div class="product-meta">
+                                            <span class="meta-pill" style="background-color: #e3f2fd; color: #0d47a1;">سرویس آکادمی</span>
+                                        </div>
+                                    {% else %}
+                                        <div class="product-name">{{ c.product.name }}</div>
+                                        <div class="product-meta">
+                                            {% if c.variant %}
+                                                {% if c.variant.size_variant %}
+                                                    <span class="meta-pill">سایز: {{ c.variant.size_variant.name }}</span>
+                                                {% endif %}
+                                                {% if c.variant.color_variant %}
+                                                    <span class="meta-pill">رنگ: {{ c.variant.color_variant.name }}</span>
+                                                {% endif %}
+                                            {% else %}
+                                                <span class="meta-pill">ساده</span>
+                                            {% endif %}
+                                        </div>
+                                    {% endif %}
+                                </td>
+
+                                <!-- ۳. سایز -->
+                                <td class="col-size">
+                                    {% if c.course %}
+                                        <span class="text-muted">مخصوص دوره</span>
+                                    {% else %}
+                                        {{ c.variant.size_variant.name|default:"-" }}
+                                    {% endif %}
+                                </td>
+
+                                <!-- ۴. رنگ -->
+                                <td class="col-color">
+                                    {% if c.course %}
+                                        <span class="text-muted">مخصوص دوره</span>
+                                    {% else %}
+                                        {{ c.variant.color_variant.name|default:"-" }}
+                                    {% endif %}
+                                </td>
+
+                                <!-- ۵. قیمت واحد -->
+                                <td class="col-unit">
+                                    {% if c.course %}
+                                        {{ c.course.price }}
+                                    {% else %}
+                                        {% if c.product.status != 'None' and c.variant %}
+                                            {{ c.variant.total_price }}
+                                        {% else %}
+                                            {{ c.product.total_price }}
+                                        {% endif %}
+                                    {% endif %}
+                                </td>
+
+                                <!-- ۶. تعداد -->
+                                <td class="col-qty">
+                                    {% if c.course %}
+                                        <!-- دوره آموزشی تعدادش همیشه ۱ است و نیازی به کنترلر ندارد -->
+                                        <span class="qty-num"
+                                              style="background: #f1f3f5; padding: 4px 10px; border-radius: 4px;">۱ کاربر</span>
+                                    {% else %}
+                                        <div class="qty-control">
+                                            <a class="qty-btn minus" href="{% url 'cart:remove_single' c.id %}"
+                                               aria-label="کم کردن تعداد">−</a>
+                                            <span class="qty-num">{{ c.quantity }}</span>
+                                            <a class="qty-btn plus" href="{% url 'cart:add_single' c.id %}"
+                                               aria-label="اضافه کردن تعداد">+</a>
+                                        </div>
+                                    {% endif %}
+                                </td>
+
+                                <!-- ۷. قیمت کل آیتم -->
+                                <td class="col-total">
+                                    {% if c.course %}
+                                        {{ c.course.price }}
+                                    {% else %}
+                                        {% if c.product.status != 'None' and c.variant %}
+                                            {% widthratio c.variant.total_price 1 c.quantity %}
+                                        {% else %}
+                                            {% widthratio c.product.total_price 1 c.quantity %}
+                                        {% endif %}
+                                    {% endif %}
+                                </td>
+
+                                <!-- ۸. حذف -->
+                                <td class="col-remove">
+                                    <a class="remove-btn" href="{% url 'cart:remove_cart' c.id %}"
+                                       aria-label="حذف محصول">×</a>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="9" class="empty-cart">
+                                    سبد خرید شما خالی است.
+                                    <a class="empty-link" href="{% url 'home:store' %}">رفتن به فروشگاه</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+
+                        {% if cart %}
+                            <tfoot>
+                            <tr>
+                                <td colspan="7" class="sum-label">جمع کل سبد خرید:</td>
+                                <td colspan="2" class="sum-value">{{ total }} تومان</td>
+                            </tr>
+                            </tfoot>
+                        {% endif %}
+                    </table>
+                </div>
+            </div>
+
+            {% if cart %}
+                <div class="checkout-grid">
+
+                    <div class="checkout-card">
+                        <h2 class="checkout-title">ثبت سفارش</h2>
+                        <p class="checkout-hint">اطلاعات زیر را وارد کنید تا سفارش نهایی شود.</p>
+
+                        <form method="post" action="{% url 'order:order_create' %}" class="checkout-form">
+                            {% csrf_token %}
+                            {{ form.as_p }}
+
+                            <button type="submit" class="checkout-btn">
+                                ثبت سفارش
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="summary-card">
+                        <h2 class="summary-title">خلاصه پرداخت</h2>
+
+                        <div class="summary-row">
+                            <span>مبلغ کل</span>
+                            <strong>{{ total }} تومان</strong>
+                        </div>
+
+                        <div class="summary-note">
+                            پس از ثبت سفارش، مراحل پرداخت/تایید ادامه پیدا می‌کند.
+                        </div>
+                    </div>
+
+                </div>
+            {% endif %}
+
+        </div>
+    </section>
+{% endblock %}

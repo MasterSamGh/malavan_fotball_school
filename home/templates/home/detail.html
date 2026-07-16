@@ -1,0 +1,268 @@
+{% extends '_base.html' %}
+{% load static %}
+
+{% block style %}
+    <link rel="stylesheet" href="{% static 'home/css/detail.css' %}">
+{% endblock %}
+
+{% block body %}
+
+    <div class="product-page">
+
+        <div class="product-top">
+
+            <div class="product-image">
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            </div>
+
+            <div class="product-info">
+
+                <h1>{{ product.name }}</h1>
+
+                {% if request.user.is_authenticated %}
+                    <div class="product-actions">
+
+                        <a href="{% url 'home:product_like' product.id %}"
+                           class="{% if is_dislike %}disabled{% endif %}">
+                            <i class="bi bi-hand-thumbs-up fs-2"></i>
+                        </a>
+                        <span>{{ product.total_like }}</span>
+
+                        <a href="{% url 'home:product_dislike' product.id %}"
+                           class="{% if is_like %}disabled{% endif %}">
+                            <i class="bi bi-hand-thumbs-down fs-2"></i>
+                        </a>
+                        <span>{{ product.total_dislike }}</span>
+
+                    </div>
+                {% endif %}
+
+                <p class="product-description">
+                    {{ product.information }}
+                </p>
+
+                {% if product.discount %}
+                    <h3 style="text-decoration: line-through">
+                        {{ product.unit_price }}
+                    </h3>
+                    <h2>{{ product.total_price }}</h2>
+                {% else %}
+                    <h2>{{ product.total_price }}</h2>
+                {% endif %}
+
+            </div>
+        </div>
+
+
+        {% if product.status == 'Size' %}
+
+            <div class="variant-box">
+
+                <h3>انتخاب سایز</h3>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    {% for data in variant %}
+
+                        <label>
+                            <input type="radio" name="select" value="{{ data.id }}"
+                                   {% if variants.id == data.id %}checked{% endif %}
+                                   onchange="this.form.submit()">
+
+                            {{ data.size_variant }}
+                        </label>
+
+                    {% endfor %}
+
+                </form>
+
+                <div class="card bg-danger">
+                    <h5>
+                        سایز انتخاب شده :
+                        {{ variants.size_variant }}
+                        |
+                        قیمت :
+                        {{ variants.total_price }}
+                    </h5>
+                </div>
+
+            </div>
+
+        {% elif product.status == 'Color' %}
+
+            <div class="variant-box">
+
+                <h3>انتخاب رنگ</h3>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    {% for data in variant %}
+
+                        <label>
+                            <input type="radio" name="select" value="{{ data.id }}"
+                                   {% if variants.id == data.id %}checked{% endif %}
+                                   onchange="this.form.submit()">
+
+                            {{ data.color_variant }}
+                        </label>
+
+                    {% endfor %}
+
+                </form>
+
+                <div class="card bg-danger">
+                    <h5>
+                        رنگ انتخاب شده :
+                        {{ variants.color_variant }}
+                        |
+                        قیمت :
+                        {{ variants.total_price }}
+                    </h5>
+                </div>
+
+            </div>
+
+        {% endif %}
+
+
+        <div class="cart-box">
+
+            {% if product.status != 'None' %}
+
+                <form method="post" action="{% url 'cart:add_cart' product.id %}">
+                    {% csrf_token %}
+
+                    <input type="hidden" name="select" value="{{ variants.id }}">
+
+                    <label>تعداد</label>
+
+                    <input type="number"
+                           name="quantity"
+                           min="1"
+                           value="1"
+                           max="{{ product.amount }}">
+
+                    <button type="submit">
+                        افزودن به سبد خرید
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <form method="post" action="{% url 'cart:add_cart' product.id %}">
+                    {% csrf_token %}
+
+                    <label>تعداد</label>
+
+                    <input type="number"
+                           name="quantity"
+                           min="1"
+                           value="1"
+                           max="{{ product.amount }}"
+                           required>
+
+                    <button type="submit">
+                        افزودن به سبد خرید
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+
+
+        <hr>
+
+        <h3>محصولات مشابه</h3>
+
+        <div class="similar-products">
+
+            {% for tag in similar %}
+
+                <a href="{% url 'home:detail' tag.id %}">
+                    <img src="{{ tag.image.url }}" alt="{{ tag.name }}">
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+
+        <hr>
+
+        <div class="comment-section">
+
+            <h3 class="comment-title">ثبت دیدگاه</h3>
+
+            <form method="post" action="{% url 'home:product_comment' product.id %}" class="comment-form">
+                {% csrf_token %}
+
+                <div class="form-fields">
+                    {{ comment_form.as_p }}
+                </div>
+
+                <button type="submit" class="comment-btn">
+                    ارسال نظر
+                </button>
+
+            </form>
+
+
+            <h3 class="comment-list-title">نظرات کاربران</h3>
+
+            <div class="comment-list">
+
+                {% for com in comment %}
+
+                    <div class="comment-card">
+
+                        <div class="comment-header">
+
+                            <div class="comment-user">
+                                👤 {{ com.user.full_name }}
+                            </div>
+
+                            <div class="comment-date">
+                                {{ com.create|date:"Y/m/d" }}
+                            </div>
+
+                        </div>
+
+                        <div class="comment-stars">
+
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= com.rate %}
+                                    ★
+                                {% else %}
+                                    ☆
+                                {% endif %}
+                            {% endfor %}
+
+                        </div>
+
+                        <div class="comment-body">
+                            {{ com.comment }}
+                        </div>
+
+                    </div>
+
+                {% empty %}
+
+                    <p class="no-comment">
+                        هنوز نظری برای این محصول ثبت نشده است.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+{% endblock %}

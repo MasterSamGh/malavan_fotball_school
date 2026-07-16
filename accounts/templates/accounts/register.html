@@ -1,0 +1,62 @@
+{% extends '_base.html' %}
+{% load static %}
+{% block body %}
+    {% block style %}
+        <link rel="stylesheet" href="{% static 'accounts/css/register-style.css' %}">
+    {% endblock %}
+    <a href="{% url 'home:home' %}" class="btn-back-top">بازگشت به خانه</a>
+
+    <div class="container">
+        <h2>فرم ثبت نام باشگاه ملوان لنگرود</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <label>نام و نام خانوادگی</label>
+            <input type="text" name="full_name" placeholder="مثال: سام قانع"/>
+
+            <label>شماره تماس</label>
+            <input type="tel" name="phone" placeholder="09152256784"/>
+
+            <label>کد ملی</label>
+            <input type="text" name="national_code" placeholder="0927568429"/>
+
+            <label>سال تولد</label>
+            <input type="number" name="birth_year" placeholder="مثال: 1388"/>
+
+            <label>پست تخصصی</label>
+            <select name="favorite_position">
+                <option value="GK">دروازه‌بان</option>
+                <option value="DF">مدافع</option>
+                <option value="MF">هافبک</option>
+                <option value="ST">مهاجم</option>
+            </select>
+
+            <label>عکس پرسنلی</label>
+            <input type="file" name="profile_image"/>
+
+            <label>آدرس</label>
+            <textarea rows="3" name="address" placeholder="آدرس دقیق خود را وارد کنید"></textarea>
+
+            <label>ایمیل (اختیاری)</label>
+            <input type="email" name="email" placeholder="example@email.com"/>
+
+            <label>رمز شخصی</label>
+            <div class="password-box">
+                <input id="passInput" name="password1" type="password"
+                       placeholder="'A-Z' , 'a-z' , '@ ! % & #' , '0-9' ">
+                <span id="togglePass" class="toggle-eye">🙉</span>
+            </div>
+
+            <label>تکرار رمز</label>
+            <input type="password" name="password2" placeholder="رمز را دوباره وارد کنید">
+
+            <button class="btn" type="submit">ارسال اطلاعات</button>
+        </form>
+
+    </div>
+
+{% endblock %}
+{% block js %}
+    <script src="{% static 'accounts/js/register.js' %}"></script>
+{% endblock %}

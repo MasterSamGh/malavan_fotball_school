@@ -1,0 +1,45 @@
+{% extends '_base.html' %}
+{% load static %}
+{% block style %}
+    <link rel="stylesheet" href="{% static 'accounts/css/profile-style.css' %}">
+{% endblock %}
+{% block body %}
+    <a href="{% url 'home:home' %}" class="btn-back-top">← بازگشت</a>
+    <div class="profile-header"></div>
+
+    <div class="profile-wrapper">
+        <div class="profile-card">
+
+            <div id="profile-fullname" class="profile-name">نام کاربر: {{ profile.user.full_name }}</div>
+
+            <div class="profile-box"><span class="profile-label">شماره تماس: {{ profile.user.phone }}</span> <span
+                    id="profile-phone"></span>
+            </div>
+            <div class="profile-box"><span class="profile-label">کد ملی: {{ profile.national_code }}</span> <span
+                    id="profile-national"></span>
+            </div>
+            <div class="profile-box"><span class="profile-label">سال تولد: {{ profile.user.birth_year }}</span> <span
+                    id="profile-age"></span></div>
+            <div class="profile-box"><span class="profile-label">پست تخصصی : {{ profile.favorite_position }}</span>
+                <span id="profile-role"></span></div>
+            <div class="profile-box"><span class="profile-label">آدرس:{{ profile.user.address }}</span> <span
+                    id="profile-address"></span></div>
+
+            <div class="profile-actions">
+                <a href="{% url 'accounts:update' %}" class="profile-edit-btn">
+                    ویرایش اطلاعات
+                </a>
+
+                <a href="{% url 'accounts:change' %}" class="profile-password-btn">
+                    تغییر رمز عبور
+                </a>
+            </div>
+
+
+        </div>
+    </div>
+
+    {% block js %}
+        <script src="{% static 'accounts/js/profile-js.js' %}"></script>
+    {% endblock %}
+{% endblock %}

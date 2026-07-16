@@ -1,0 +1,46 @@
+.blog-detail-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    color: var(--sky);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.post-title {
+    font-size: 2.5rem;
+    color: var(--dark);
+    margin-bottom: 1rem;
+}
+
+.post-meta {
+    color: #64748b;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+}
+
+.post-image-wrapper img {
+    width: 100%;
+    height: auto;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+}
+
+.post-body {
+    line-height: 1.8;
+    color: #334155;
+    font-size: 1.1rem;
+    text-align: justify;
+}
+
+/* اگر متن‌ها طولانی هستند، این تنظیم باعث می‌شود پاراگراف‌ها بهتر جدا شوند */
+.post-body p {
+    margin-bottom: 1.5rem;
+}

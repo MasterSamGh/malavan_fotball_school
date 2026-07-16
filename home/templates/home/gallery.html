@@ -1,0 +1,32 @@
+{% extends '_base.html' %}
+{% load static %}
+
+{% block style %}
+<link rel="stylesheet" href="{% static 'home/css/gallery.css' %}">
+{% endblock %}
+
+{% block body %}
+
+<div class="gallery-page">
+
+    <div class="gallery-container">
+
+        <div class="gallery-grid">
+
+            {% for item in items %}
+                <div class="card">
+                    <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.get_event_type_display }}</p>
+                    <p>{{ item.caption }}</p>
+                    <small>{{ item.created }}</small>
+                </div>
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends '_base.html' %}
+{% load static %}
+
+{% block style %}
+    <link rel="stylesheet" href="{% static 'accounts/css/change.css' %}">
+{% endblock %}
+
+{% block body %}
+    <div class="change-password-page">
+        <div class="change-password-card">
+            <div class="change-password-header">
+                <h2>تغییر رمز عبور</h2>
+                <p>برای حفظ امنیت حساب، رمز جدید قوی انتخاب کنید.</p>
+            </div>
+
+            <form method="post" class="change-password-form">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="form-errors">
+                        {% for error in form.non_field_errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <div class="form-group">
+                    <label for="{{ form.old_password.id_for_label }}">رمز عبور فعلی</label>
+                    {{ form.old_password }}
+                    {% if form.old_password.errors %}
+                        <small class="field-error">{{ form.old_password.errors|join:', ' }}</small>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.new_password1.id_for_label }}">رمز عبور جدید</label>
+                    {{ form.new_password1 }}
+                    {% if form.new_password1.errors %}
+                        <small class="field-error">{{ form.new_password1.errors|join:', ' }}</small>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.new_password2.id_for_label }}">تکرار رمز عبور جدید</label>
+                    {{ form.new_password2 }}
+                    {% if form.new_password2.errors %}
+                        <small class="field-error">{{ form.new_password2.errors|join:', ' }}</small>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="submit-btn">ذخیره تغییرات</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

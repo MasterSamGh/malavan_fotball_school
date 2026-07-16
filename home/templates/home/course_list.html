@@ -1,0 +1,47 @@
+{% extends '_base.html' %}
+{% load static %}
+
+{% block style %}
+    <link rel="stylesheet" href="{% static 'home/css/courses-list-style.css' %}">
+{% endblock %}
+
+{% block body %}
+    <section class="courses-page">
+        <div class="courses-header">
+            <h1 class="courses-title">دوره‌های مدرسه فوتبال</h1>
+            <p class="courses-subtitle">
+                مناسب برای رده‌های سنی مختلف با مربیان حرفه‌ای
+            </p>
+        </div>
+
+        <div class="courses-container">
+            {% for course in courses %}
+                <div class="course-card">
+                    <div class="course-card-body">
+                        <span class="course-badge">{{ course.get_course_type_display }}</span>
+
+                        <h3 class="course-title">{{ course.title }}</h3>
+
+                        <div class="course-info">
+                            <p>
+                                <span class="label">رده سنی:</span>
+                                {{ course.min_age }} تا {{ course.max_age }} سال
+                            </p>
+
+                            <p>
+                                <span class="label">مربی:</span>
+                                {{ course.coach.user.full_name }}
+                            </p>
+                        </div>
+
+                        <a href="{% url 'home:courses_detail' course.id %}" class="course-btn">
+                            مشاهده جزئیات
+                        </a>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="empty-message">در حال حاضر دوره‌ای ثبت نشده است.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends '_base.html' %}
+{% load static %}
+
+{% block style %}
+    <link rel="stylesheet" href="{% static 'accounts/css/update-info-style.css' %}">
+{% endblock %}
+
+{% block body %}
+    <a href="{% url 'accounts:profile' %}" class="btn-back-top">← بازگشت</a>
+    <div class="card">
+        <div class="title">ویرایش اطلاعات</div>
+
+        <form method="post" action="{% url 'accounts:update' %}" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% if user_form.errors or profile_form.errors %}
+                <div class="form-errors">
+                    {{ user_form.errors }}
+                    {{ profile_form.errors }}
+                </div>
+            {% endif %}
+
+            <label for="{{ user_form.full_name.id_for_label }}">نام و نام خانوادگی</label>
+            {{ user_form.full_name }}
+
+            <label for="{{ user_form.phone.id_for_label }}">شماره تماس</label>
+            {{ user_form.phone }}
+
+            <label for="{{ profile_form.national_code.id_for_label }}">کد ملی</label>
+            {{ profile_form.national_code }}
+
+            <label for="{{ user_form.birth_year.id_for_label }}">سال تولد</label>
+            {{ user_form.birth_year }}
+
+            <label for="{{ profile_form.favorite_position.id_for_label }}">پست تخصصی</label>
+            {{ profile_form.favorite_position }}
+
+            <label for="{{ user_form.address.id_for_label }}">آدرس</label>
+            {{ user_form.address }}
+
+            <label for="{{ profile_form.bio.id_for_label }}">بیو</label>
+            {{ profile_form.bio }}
+
+            <label for="{{ user_form.profile_image.id_for_label }}">عکس پروفایل</label>
+            {{ user_form.profile_image }}
+
+            <button type="submit">ذخیره تغییرات</button>
+        </form>
+    </div>
+{% endblock %}

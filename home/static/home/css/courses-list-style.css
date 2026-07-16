@@ -1,0 +1,123 @@
+.courses-page {
+    padding: 2rem 5%;
+}
+
+.courses-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.courses-title {
+    font-size: 2rem;
+    color: var(--dark);
+    margin-bottom: 0.75rem;
+}
+
+.courses-subtitle {
+    color: #64748b;
+    font-size: 1rem;
+    margin: 0;
+}
+
+.courses-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.course-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #e2e8f0;
+}
+
+.course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.course-card-body {
+    padding: 1.5rem;
+}
+
+.course-badge {
+    display: inline-block;
+    background: var(--sky);
+    color: #fff;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+}
+
+.course-title {
+    font-size: 1.3rem;
+    color: var(--dark);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.course-info {
+    margin-bottom: 1.5rem;
+}
+
+.course-info p {
+    margin: 0.6rem 0;
+    color: #334155;
+    font-size: 0.98rem;
+    line-height: 1.8;
+}
+
+.course-info .label {
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.course-btn {
+    display: inline-block;
+    text-decoration: none;
+    background: var(--sky);
+    color: #fff;
+    padding: 0.75rem 1.2rem;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.course-btn:hover {
+    background: var(--accent);
+    transform: scale(1.03);
+}
+
+.empty-message {
+    text-align: center;
+    color: #64748b;
+    font-size: 1rem;
+    grid-column: 1 / -1;
+    padding: 2rem 0;
+}
+
+@media (max-width: 768px) {
+    .courses-page {
+        padding: 1.5rem 1rem;
+    }
+
+    .courses-title {
+        font-size: 1.6rem;
+    }
+
+    .courses-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .course-card-body {
+        padding: 1.2rem;
+    }
+
+    .course-title {
+        font-size: 1.1rem;
+    }
+}
